@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-105645-2EEB-oeis-a270236-rgf-penultimate-label-count",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $n$, let $R_n$ be the set of all restricted-growth functions of length $n$, regarded as sequences of positive integers $(f(1),\\ldots,f(n))$ satisfying\n$$\nf(1)=1,\\qquad 1\\le f(j)\\le 1+\\max_{1\\le i<j} f(i)\\quad(2\\le j\\le n).\n$$\nLet $T(n,p)$ be the total number of occurrences of the label $p$ over all such functions:\n$$\nT(n,p)=\\sum_{f\\in R_n}\\#\\{j:1\\le j\\le n,\\ f(j)=p\\}.\n$$\nProve that for every integer $n>1$,\n$$\nT(n,n-1)=2+\\frac{n(n-1)}{2}.\n$$",
+          "title": "Mathar’s penultimate-label count conjecture for OEIS A270236",
+          "value": "The conjecture gives a closed formula for the next-to-last entry of each row of the restricted-growth occurrence triangle. Every occurrence of label n−1 contributes, including multiple occurrences in a single function."
+        },
+        "zh": {
+          "statement": "对正整数 $n$，令 $R_n$ 为所有长度为 $n$ 的限制增长函数组成的集合。将这些函数视为满足以下条件的正整数序列 $(f(1),\\ldots,f(n))$：\n$$\nf(1)=1,\\qquad 1\\le f(j)\\le 1+\\max_{1\\le i<j} f(i)\\quad(2\\le j\\le n).\n$$\n令 $T(n,p)$ 为标签 $p$ 在这些函数中的总出现次数：\n$$\nT(n,p)=\\sum_{f\\in R_n}\\#\\{j:1\\le j\\le n,\\ f(j)=p\\}.\n$$\n证明对每个满足 $n>1$ 的整数 $n$，均有\n$$\nT(n,n-1)=2+\\frac{n(n-1)}{2}.\n$$",
+          "title": "OEIS A270236 中 Mathar 关于标签 n−1 出现次数的猜想",
+          "value": "该猜想给出了限制增长函数标签出现次数三角阵中每一行标签 $n-1$ 对应项的闭式，统计该标签在全部限制增长函数中的总出现次数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. J. Mathar"
+        ],
+        "locator": "OEIS A270236, FORMULA, first conjecture: “Conjecture: T(n,n-1) = 2+n*(n-1)/2 for n>1.” The NAME and COMMENTS fields define the count and restricted-growth functions. The AUTHOR field credits R. J. Mathar, Mar 13 2016.",
+        "path": "README.md",
+        "prior_credit": "R. J. Mathar posed the formula in OEIS A270236. TrureTuring proves the full identity for all natural numbers n > 1 in D5.S1.Recurrence.Invariants.RestrictedGrowthLabelOccurrences.mathar_f1 at revision 1161e97e2525bf5f234321685d4420c8c52f30a4. The declaration mem_words_iff in the same file identifies the enumerated words with the restricted-growth functions of the source by reversal, and T sums the number of label occurrences in those words.",
+        "revision": "8d2cc7701f5824d6101212eff1726d90a41e117c",
+        "sha256": "f8604e8dae640af4f8a85a38d606ec9ddf0fd3dd99a162d182230ff797b9130e"
+      },
+      "state": "preparing",
+      "target_digest": "c808b1b9940f2ccc0b783e82c1e0191dcbc29a75f3e6cdc17121a848e820686c"
+    }
+  }
 }
