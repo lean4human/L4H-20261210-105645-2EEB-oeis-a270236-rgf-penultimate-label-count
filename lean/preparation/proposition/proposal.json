@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$, let $R_n$ be the set of all restricted-growth functions of length $n$, regarded as sequences of positive integers $(f(1),\\ldots,f(n))$ satisfying\n$$\nf(1)=1,\\qquad 1\\le f(j)\\le 1+\\max_{1\\le i<j} f(i)\\quad(2\\le j\\le n).\n$$",
+      "id": "initial-label",
+      "lean_fragment": "def MatharA270236F1.maxLabel (w : List ℕ) : ℕ := w.foldr max 0\n\n/-- Restricted-growth words of length n, stored with the most recent label first. -/\ndef MatharA270236F1.words : ℕ → Finset (List ℕ)\n  | 0 => {[]}\n  | n + 1 => (MatharA270236F1.words n).biUnion fun w =>\n      (Finset.Icc 1 (MatharA270236F1.maxLabel w + 1)).image fun x => x :: w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "f(1)=1,\\qquad 1\\le f(j)\\le 1+\\max_{1\\le i<j} f(i)\\quad(2\\le j\\le n).",
+      "id": "prefix-rule",
+      "lean_fragment": "  | n + 1 => (MatharA270236F1.words n).biUnion fun w =>\n      (Finset.Icc 1 (MatharA270236F1.maxLabel w + 1)).image fun x => x :: w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $T(n,p)$ be the total number of occurrences of the label $p$ over all such functions:\n$$\nT(n,p)=\\sum_{f\\in R_n}\\#\\{j:1\\le j\\le n,\\ f(j)=p\\}.\n$$",
+      "id": "occurrence-statistic",
+      "lean_fragment": "def MatharA270236F1.T (n p : ℕ) : ℕ := (MatharA270236F1.words n).sum fun w => w.count p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The target ranges over all natural numbers $n\\ge 2$.",
+      "id": "universal-domain",
+      "lean_fragment": "∀ n : ℕ, 1 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $n>1$,\n$$\nT(n,n-1)=2+\\frac{n(n-1)}{2}.\n$$",
+      "id": "first-conjecture",
+      "lean_fragment": "∀ n : ℕ, 1 < n → MatharA270236F1.T n (n - 1) = 2 + n * (n - 1) / 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8d2cc7701f5824d6101212eff1726d90a41e117c",
+  "reading": {
+    "en": {
+      "contribution": "The fixed proposition is the first equality in FORMULA. The Lean model sums position counts over a finite set of reverse-stored words, with the same quantified range as the OEIS entry.",
+      "credit": "R. J. Mathar is credited in A270236, dated 13 March 2016. TrureTuring is separately credited for its full formal proof mathar_f1 and for the generator correspondence mem_words_iff.",
+      "motivation": "A270236 counts occurrences of individual labels across all restricted-growth functions of each length. The next-to-last entry has a conjectured closed form in every row of length at least two.",
+      "statement": "For a positive integer $n$, let $R_n$ be the set of all restricted-growth functions of length $n$, regarded as sequences of positive integers $(f(1),\\ldots,f(n))$ satisfying\n$$\nf(1)=1,\\qquad 1\\le f(j)\\le 1+\\max_{1\\le i<j} f(i)\\quad(2\\le j\\le n).\n$$\nLet $T(n,p)$ be the total number of occurrences of the label $p$ over all such functions:\n$$\nT(n,p)=\\sum_{f\\in R_n}\\#\\{j:1\\le j\\le n,\\ f(j)=p\\}.\n$$\nProve that for every integer $n>1$,\n$$\nT(n,n-1)=2+\\frac{n(n-1)}{2}.\n$$",
+      "title": "Mathar’s penultimate-label count conjecture for OEIS A270236"
+    },
+    "zh": {
+      "contribution": "冻结目标是 FORMULA 栏的第一条等式。Lean 对逆序存储的各个字逐一计算标签的位置数，再对有限集合求和，量词范围与 OEIS 一致。",
+      "credit": "A270236 的署名为 R. J. Mathar，日期为 2016 年 3 月 13 日。TrureTuring 的完整形式化证明 mathar_f1 和表示对应引理 mem_words_iff 另行归功。",
+      "motivation": "A270236 按长度列出各标签在全部限制增长函数中的出现次数。猜想为长度至少为二的每一行给出倒数第二项的闭式。",
+      "statement": "对正整数 $n$，令 $R_n$ 为所有长度为 $n$ 的限制增长函数组成的集合。将这些函数视为满足以下条件的正整数序列 $(f(1),\\ldots,f(n))$：\n$$\nf(1)=1,\\qquad 1\\le f(j)\\le 1+\\max_{1\\le i<j} f(i)\\quad(2\\le j\\le n).\n$$\n令 $T(n,p)$ 为标签 $p$ 在这些函数中的总出现次数：\n$$\nT(n,p)=\\sum_{f\\in R_n}\\#\\{j:1\\le j\\le n,\\ f(j)=p\\}.\n$$\n证明对每个满足 $n>1$ 的整数 $n$，均有\n$$\nT(n,n-1)=2+\\frac{n(n-1)}{2}.\n$$",
+      "title": "OEIS A270236 中 Mathar 关于标签 n−1 出现次数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-105645-2EEB-oeis-a270236-rgf-penultimate-label-count",
+  "review_scope": {
+    "boundary_cases": "The source example gives T(2,1)=3 from (1,1) and (1,2). The guard excludes n=0 and n=1, while the empty list seeds the generator.",
+    "correspondence": {
+      "conclusion": "The occurrence total at row n and label n−1 equals two plus half the product n(n−1).",
+      "correspondence": "Reverse storage gives a bijection with the chronological words via mem_words_iff. Reversal preserves position counts, and the target uses the identical recurrence and statistic.",
+      "definitions": "NAME counts occurrences across all length-n restricted-growth functions. COMMENTS and EXAMPLE fix the first label at one and the inclusive next-label bound.",
+      "hypotheses": "The universal variable n ranges over natural numbers strictly greater than one. The source definition supplies the positive-label and prefix bounds.",
+      "reviewer": "site-review-oeUXnLhxSY184yuoitym9lURLiviYMP0p422HjT6fMY",
+      "scope": "This request covers the first conjecture only. The second conjecture has row n+1 and a different polynomial and is recorded separately.",
+      "source_statement": "OEIS A270236 FORMULA, first conjecture, asserts the penultimate-label equality for every integer n greater than one."
+    },
+    "dependencies": "The frozen target imports Mathlib. The cited solution adds TrureTuring at its fixed revision, whose mem_words_iff supplies the external correspondence and whose mathar_f1 proves the equality.",
+    "domains": "Lengths and labels in Lean are natural numbers. The target uses n at least two and label n−1 at least one. The interval Icc starts each generated label at one.",
+    "nonvacuity": "The n=2 case is in range and its two words yield three occurrences. For every eligible length the all-ones word meets the growth rules.",
+    "preparer": "site-publication-8d2cc7701f5824d6101212eff1726d90a41e117c",
+    "reviewer": "site-review-oeUXnLhxSY184yuoitym9lURLiviYMP0p422HjT6fMY",
+    "source_sha256": "f8604e8dae640af4f8a85a38d606ec9ddf0fd3dd99a162d182230ff797b9130e",
+    "target_digest": "c808b1b9940f2ccc0b783e82c1e0191dcbc29a75f3e6cdc17121a848e820686c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. J. Mathar"
+    ],
+    "locator": "OEIS A270236, FORMULA, first conjecture: “Conjecture: T(n,n-1) = 2+n*(n-1)/2 for n>1.” The NAME and COMMENTS fields define the count and restricted-growth functions. The AUTHOR field credits R. J. Mathar, Mar 13 2016.",
+    "path": "README.md",
+    "prior_credit": "R. J. Mathar posed the formula in OEIS A270236. TrureTuring proves the full identity for all natural numbers n > 1 in D5.S1.Recurrence.Invariants.RestrictedGrowthLabelOccurrences.mathar_f1 at revision 1161e97e2525bf5f234321685d4420c8c52f30a4. The declaration mem_words_iff in the same file identifies the enumerated words with the restricted-growth functions of the source by reversal, and T sums the number of label occurrences in those words.",
+    "revision": "8d2cc7701f5824d6101212eff1726d90a41e117c",
+    "sha256": "f8604e8dae640af4f8a85a38d606ec9ddf0fd3dd99a162d182230ff797b9130e"
+  },
+  "source_digest": "f8604e8dae640af4f8a85a38d606ec9ddf0fd3dd99a162d182230ff797b9130e",
+  "sources": {
+    "README.md": {
+      "sha256": "f8604e8dae640af4f8a85a38d606ec9ddf0fd3dd99a162d182230ff797b9130e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/- Counting definitions follow TrureTuring, RestrictedGrowthLabelOccurrences.lean,\n   revision 1161e97e2525bf5f234321685d4420c8c52f30a4, lines 16–27. -/\n\n/-- Largest label in a word stored in reverse chronological order. -/\ndef MatharA270236F1.maxLabel (w : List ℕ) : ℕ := w.foldr max 0\n\n/-- Restricted-growth words of length n, stored with the most recent label first. -/\ndef MatharA270236F1.words : ℕ → Finset (List ℕ)\n  | 0 => {[]}\n  | n + 1 => (MatharA270236F1.words n).biUnion fun w =>\n      (Finset.Icc 1 (MatharA270236F1.maxLabel w + 1)).image fun x => x :: w\n\n/-- Total number of occurrences of p across these words. -/\ndef MatharA270236F1.T (n p : ℕ) : ℕ := (MatharA270236F1.words n).sum fun w => w.count p\n\n/-- OEIS A270236, first conjecture in the FORMULA field. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 < n → MatharA270236F1.T n (n - 1) = 2 + n * (n - 1) / 2\n",
+    "state": "preparing",
+    "target_digest": "c808b1b9940f2ccc0b783e82c1e0191dcbc29a75f3e6cdc17121a848e820686c"
+  },
+  "target_id": "proposition"
+}
