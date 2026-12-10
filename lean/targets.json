@@ -24,6 +24,30 @@
           "value": "该猜想给出了限制增长函数标签出现次数三角阵中每一行标签 $n-1$ 对应项的闭式，统计该标签在全部限制增长函数中的总出现次数。"
         }
       },
+      "review": {
+        "boundary_cases": "The source example gives T(2,1)=3 from (1,1) and (1,2). The guard excludes n=0 and n=1, while the empty list seeds the generator.",
+        "correspondence": {
+          "conclusion": "The occurrence total at row n and label n−1 equals two plus half the product n(n−1).",
+          "correspondence": "Reverse storage gives a bijection with the chronological words via mem_words_iff. Reversal preserves position counts, and the target uses the identical recurrence and statistic.",
+          "definitions": "NAME counts occurrences across all length-n restricted-growth functions. COMMENTS and EXAMPLE fix the first label at one and the inclusive next-label bound.",
+          "hypotheses": "The universal variable n ranges over natural numbers strictly greater than one. The source definition supplies the positive-label and prefix bounds.",
+          "reviewer": "site-review-oeUXnLhxSY184yuoitym9lURLiviYMP0p422HjT6fMY",
+          "scope": "This request covers the first conjecture only. The second conjecture has row n+1 and a different polynomial and is recorded separately.",
+          "source_statement": "OEIS A270236 FORMULA, first conjecture, asserts the penultimate-label equality for every integer n greater than one."
+        },
+        "dependencies": "The frozen target imports Mathlib. The cited solution adds TrureTuring at its fixed revision, whose mem_words_iff supplies the external correspondence and whose mathar_f1 proves the equality.",
+        "domains": "Lengths and labels in Lean are natural numbers. The target uses n at least two and label n−1 at least one. The interval Icc starts each generated label at one.",
+        "evidence": {
+          "audit_sha256": "eb43d5d2cdab66a747611b1423cd5785f5b29d44a3083b281af5517d321a3102",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a7f972a055beba14d81cfe7f7375c2f1efefa5839f83b1bb7f89654c4b4fef17"
+        },
+        "nonvacuity": "The n=2 case is in range and its two words yield three occurrences. For every eligible length the all-ones word meets the growth rules.",
+        "preparer": "site-publication-8d2cc7701f5824d6101212eff1726d90a41e117c",
+        "reviewer": "site-review-oeUXnLhxSY184yuoitym9lURLiviYMP0p422HjT6fMY",
+        "source_sha256": "f8604e8dae640af4f8a85a38d606ec9ddf0fd3dd99a162d182230ff797b9130e",
+        "target_digest": "c808b1b9940f2ccc0b783e82c1e0191dcbc29a75f3e6cdc17121a848e820686c"
+      },
       "source": {
         "authors": [
           "R. J. Mathar"
@@ -34,7 +58,7 @@
         "revision": "8d2cc7701f5824d6101212eff1726d90a41e117c",
         "sha256": "f8604e8dae640af4f8a85a38d606ec9ddf0fd3dd99a162d182230ff797b9130e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c808b1b9940f2ccc0b783e82c1e0191dcbc29a75f3e6cdc17121a848e820686c"
     }
   }
